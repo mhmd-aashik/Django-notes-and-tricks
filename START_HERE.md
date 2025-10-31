@@ -10,6 +10,7 @@ This tutorial covers:
 - ✅ QuerySet Operations and Filtering
 - ✅ Aggregations and Annotations
 - ✅ Advanced ORM Features
+- ✅ Django Admin Site Customization
 - ✅ Performance Optimization
 - ✅ Real-world Examples
 
@@ -49,7 +50,11 @@ This tutorial covers:
    - F() expressions: `f_expressions_example.py`
    - Performance: `performance_example.py`
 
-2. **[EXAMPLES/complete_project_example.py](EXAMPLES/complete_project_example.py)** - Real-world application
+2. **[05-admin/README.md](05-admin/README.md)** - Master Django Admin
+   - Admin customization: `admin_examples.py`
+   - Custom actions, filters, and views
+
+3. **[EXAMPLES/complete_project_example.py](EXAMPLES/complete_project_example.py)** - Real-world application
 
 ## 🎯 Recommended Approach
 
@@ -60,7 +65,8 @@ Day 1: Installation + Quick Start + Models
 Day 2: Relationships (all examples)
 Day 3: QuerySets (filtering and CRUD)
 Day 4: Aggregations and Advanced features
-Day 5: Complete project example + practice
+Day 5: Admin Site customization
+Day 6: Complete project example + practice
 ```
 
 ### For Intermediate Developers
@@ -69,7 +75,8 @@ Day 5: Complete project example + practice
 1. Skip to 02-relationships if you know basic models
 2. Focus on 03-querysets for efficient querying
 3. Study 04-advanced for optimization
-4. Build your own project using examples
+4. Learn 05-admin for admin customization
+5. Build your own project using examples
 ```
 
 ## 📖 Reading Order
@@ -80,9 +87,10 @@ Day 5: Complete project example + practice
 2. [CHEATSHEET.md](CHEATSHEET.md) - 10 min
 3. [02-relationships/README.md](02-relationships/README.md) - 30 min
 4. [03-querysets/filtering_examples.py](03-querysets/filtering_examples.py) - 30 min
-5. [04-advanced/performance_example.py](04-advanced/performance_example.py) - 30 min
+5. [05-admin/README.md](05-admin/README.md) - 20 min
+6. [04-advanced/performance_example.py](04-advanced/performance_example.py) - 30 min
 
-**Total: ~2 hours to become productive**
+**Total: ~2.5 hours to become productive**
 
 ### Complete Path (Thorough)
 
@@ -91,10 +99,11 @@ Day 5: Complete project example + practice
 3. [02-relationships/](02-relationships/) - 2 hours
 4. [03-querysets/](03-querysets/) - 2 hours
 5. [04-advanced/](04-advanced/) - 2 hours
-6. [EXAMPLES/](EXAMPLES/) - 1 hour
-7. Build your own project - 4+ hours
+6. [05-admin/](05-admin/) - 1.5 hours
+7. [EXAMPLES/](EXAMPLES/) - 1 hour
+8. Build your own project - 4+ hours
 
-**Total: ~12 hours to become expert**
+**Total: ~13.5 hours to become expert**
 
 ## 💡 Tips for Success
 
@@ -129,6 +138,7 @@ After completing this tutorial, you will be able to:
 ✅ Understand and use all relationship types  
 ✅ Write efficient database queries  
 ✅ Use aggregations and annotations  
+✅ Customize Django Admin interface  
 ✅ Optimize query performance  
 ✅ Handle complex relationships  
 ✅ Work with transactions  

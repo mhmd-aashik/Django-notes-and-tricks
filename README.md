@@ -16,7 +16,8 @@ Welcome to a comprehensive guide on Django ORM (Object-Relational Mapping) and D
    - [Many-to-Many](#many-to-many)
 6. [QuerySet Operations](#queryset-operations)
 7. [Advanced ORM Features](#advanced-features)
-8. [Best Practices](#best-practices)
+8. [Django Admin Site](#django-admin-site)
+9. [Best Practices](#best-practices)
 
 ---
 
@@ -206,6 +207,49 @@ See `04-advanced/` directory for more examples.
 
 ---
 
+## Django Admin Site {#django-admin-site}
+
+Django provides an automatic admin interface for managing your models. It's a powerful feature that lets you create, read, update, and delete objects through a web interface.
+
+### Why Use Django Admin?
+
+- **Rapid Development**: Get a working admin interface in minutes
+- **No Frontend Code**: Fully functional without HTML/CSS/JS
+- **Production Ready**: Secure and battle-tested
+- **Highly Customizable**: Customize to match your needs
+
+### Basic Setup
+
+```python
+# In your app's admin.py
+from django.contrib import admin
+from .models import Book, Author
+
+admin.site.register(Book)
+admin.site.register(Author)
+```
+
+Then create a superuser:
+```bash
+python manage.py createsuperuser
+```
+
+Access at: `http://localhost:8000/admin/`
+
+### Key Features
+
+- **Model Registration**: Register models to manage them in admin
+- **List Display**: Customize what columns appear in list view
+- **Filters**: Add filtering options for easy searching
+- **Search**: Enable search across multiple fields
+- **Inline Editing**: Edit related models on the same page
+- **Custom Actions**: Create bulk operations
+- **Permissions**: Fine-grained access control
+
+See `05-admin/` directory for comprehensive examples and documentation.
+
+---
+
 ## Best Practices {#best-practices}
 
 1. **Use Meaningful Field Names**: `user_email` not `ue`
@@ -234,8 +278,9 @@ See `04-advanced/` directory for more examples.
 4. **Relationships**: Move to `02-relationships/` for relationships
 5. **QuerySets**: Explore `03-querysets/` for querying data
 6. **Advanced**: Study `04-advanced/` for advanced features
-7. **Examples**: Look at `EXAMPLES/` for complete working examples
-8. **Reference**: Use [CHEATSHEET.md](CHEATSHEET.md) as a quick reference
+7. **Admin Site**: Learn `05-admin/` for Django admin customization
+8. **Examples**: Look at `EXAMPLES/` for complete working examples
+9. **Reference**: Use [CHEATSHEET.md](CHEATSHEET.md) as a quick reference
 
 ## Resources
 

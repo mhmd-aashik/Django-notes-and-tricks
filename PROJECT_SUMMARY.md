@@ -41,6 +41,10 @@ django-sheet/
 │   ├── f_expressions_example.py    # F() expressions
 │   └── performance_example.py      # Query optimization
 │
+├── 📁 05-admin/              # Django Admin Site
+│   ├── README.md             # Admin site guide
+│   └── admin_examples.py     # Complete admin examples
+│
 └── 📁 EXAMPLES/              # Complete Examples
     └── complete_project_example.py  # Library management system
 
@@ -120,7 +124,24 @@ django-sheet/
 - N+1 query problem and solutions
 - Database indexing
 
-### 6. Examples (1 file)
+### 6. Admin Site (2 files)
+
+- **05-admin/README.md**: Complete admin site guide
+- **admin_examples.py**: Comprehensive admin examples
+
+**Topics Covered**:
+- Model registration and basic setup
+- List display customization
+- Filtering and searching
+- Inline admin (TabularInline, StackedInline)
+- Custom admin actions
+- Custom filters
+- Custom admin views and URLs
+- Permissions and security
+- Display methods and formatting
+- Admin site customization
+
+### 7. Examples (1 file)
 
 - **EXAMPLES/complete_project_example.py**: Full library management system
 
@@ -155,8 +176,9 @@ After completing this tutorial, you'll be able to:
 | Relationships | 6 | ~2,000 | All relationship types |
 | QuerySets | 4 | ~2,000 | CRUD, filtering, aggregations |
 | Advanced | 3 | ~1,500 | F(), optimization, performance |
+| Admin Site | 2 | ~1,200 | Complete admin customization |
 | Examples | 1 | ~1,000 | Complete real-world project |
-| **Total** | **21** | **~8,000** | **Comprehensive** |
+| **Total** | **23** | **~9,100** | **Comprehensive** |
 
 ## 🚀 Quick Start Paths
 
@@ -168,8 +190,8 @@ Time: ~4 hours
 
 ### For Intermediate (Standard Path)
 ```
-01-models/ → 02-relationships/ → 03-querysets/ → 04-advanced/ → EXAMPLES/
-Time: ~8 hours
+01-models/ → 02-relationships/ → 03-querysets/ → 04-advanced/ → 05-admin/ → EXAMPLES/
+Time: ~10 hours
 ```
 
 ### For Advanced (Deep Dive)
@@ -180,12 +202,13 @@ Time: ~16 hours
 
 ## 💡 Key Features
 
-1. **Comprehensive**: Covers all Django ORM aspects
+1. **Comprehensive**: Covers all Django ORM and Admin aspects
 2. **Practical**: Real-world examples and patterns
 3. **Progressive**: From basics to advanced
 4. **Reference**: Easy to find specific topics
 5. **Complete**: Working code in all examples
 6. **Optimized**: Performance tips throughout
+7. **Admin Ready**: Complete admin site customization guide
 
 ## 🛠️ Technologies Covered
 
@@ -198,6 +221,8 @@ Time: ~16 hours
 - Transactions
 - Performance optimization
 - Custom managers and QuerySets
+- Django Admin Site
+- Admin customization and actions
 
 ## 📝 Best Practices Included
 

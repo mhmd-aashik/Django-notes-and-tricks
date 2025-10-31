@@ -423,6 +423,199 @@ STATUS_CHOICES = [
 status = models.CharField(max_length=20, choices=STATUS_CHOICES)
 ```
 
+## Django Admin Site
+
+### Basic Registration
+
+```python
+from django.contrib import admin
+from .models import MyModel
+
+# Simple registration
+admin.site.register(MyModel)
+
+# With configuration
+@admin.register(MyModel)
+class MyModelAdmin(admin.ModelAdmin):
+    list_display = ['field1', 'field2', 'field3']
+    list_filter = ['field1', 'created_at']
+    search_fields = ['field1', 'field2']
+```
+
+### Admin Class Options
+
+```python
+class MyModelAdmin(admin.ModelAdmin):
+    # List display
+    list_display = ['id', 'name', 'email', 'created_at']
+    list_display_links = ['name', 'email']
+    list_editable = ['status']
+    list_filter = ['status', 'created_at', 'category']
+    search_fields = ['name', 'email', 'description']
+    list_per_page = 25
+    ordering = ['-created_at']
+    date_hierarchy = 'created_at'
+    
+    # Detail view
+    fields = ['name', 'email', 'status']
+    fieldsets = [
+        ('Basic Info', {'fields': ['name', 'email']}),
+        ('Status', {'fields': ['status', 'is_active']}),
+    ]
+    readonly_fields = ['created_at', 'updated_at']
+    
+    # Actions
+    actions = ['make_published', 'make_draft']
+    
+    def make_published(self, request, queryset):
+        queryset.update(status='published')
+    make_published.short_description = "Mark selected as published"
+```
+
+### Inline Admin
+
+```python
+# Tabular inline
+class BookInline(admin.TabularInline):
+    model = Book
+    extra = 1
+
+# Stacked inline
+class BookInline(admin.StackedInline):
+    model = Book
+    extra = 1
+
+@admin.register(Author)
+class AuthorAdmin(admin.ModelAdmin):
+    inlines = [BookInline]
+```
+
+### Custom Admin Actions
+
+```python
+@admin.action(description='Mark as published')
+def make_published(modeladmin, request, queryset):
+    queryset.update(status='published')
+
+class ArticleAdmin(admin.ModelAdmin):
+    actions = [make_published]
+```
+
+### Custom Admin Views
+
+```python
+class MyModelAdmin(admin.ModelAdmin):
+    def get_urls(self):
+        urls = super().get_urls()
+        custom_urls = [
+            path('custom-action/', self.admin_site.admin_view(self.custom_view)),
+        ]
+        return custom_urls + urls
+    
+    def custom_view(self, request):
+        # Custom view logic
+        return HttpResponse("Custom view")
+```
+
+### Admin Filters
+
+```python
+# Custom filter
+from django.contrib.admin import SimpleListFilter
+
+class StatusFilter(SimpleListFilter):
+    title = 'status'
+    parameter_name = 'status'
+    
+    def lookups(self, request, model_admin):
+        return [
+            ('active', 'Active'),
+            ('inactive', 'Inactive'),
+        ]
+    
+    def queryset(self, request, queryset):
+        if self.value() == 'active':
+            return queryset.filter(is_active=True)
+        elif self.value() == 'inactive':
+            return queryset.filter(is_active=False)
+
+class MyModelAdmin(admin.ModelAdmin):
+    list_filter = [StatusFilter, 'created_at']
+```
+
+### Admin Display Methods
+
+```python
+class BookAdmin(admin.ModelAdmin):
+    list_display = ['title', 'author', 'price', 'formatted_price', 'status_color']
+    
+    def formatted_price(self, obj):
+        return f"${obj.price:.2f}"
+    formatted_price.short_description = 'Price'
+    formatted_price.admin_order_field = 'price'
+    
+    def status_color(self, obj):
+        if obj.status == 'published':
+            return format_html('<span style="color: green;">Published</span>')
+        return format_html('<span style="color: red;">Draft</span>')
+    status_color.short_description = 'Status'
+```
+
+### Model Admin Inheritance
+
+```python
+class BaseAdmin(admin.ModelAdmin):
+    list_display = ['id', 'created_at']
+    readonly_fields = ['created_at', 'updated_at']
+
+class MyModelAdmin(BaseAdmin):
+    list_display = BaseAdmin.list_display + ['name', 'email']
+```
+
+### Admin Site Customization
+
+```python
+# In admin.py
+from django.contrib import admin
+
+admin.site.site_header = 'My Admin Site'
+admin.site.site_title = 'My Admin'
+admin.site.index_title = 'Welcome to Admin Panel'
+
+# Customize admin site
+from django.contrib.admin import AdminSite
+
+class MyAdminSite(AdminSite):
+    site_header = 'Custom Admin'
+    site_title = 'Custom Admin'
+    index_title = 'Custom Admin Panel'
+
+admin_site = MyAdminSite(name='myadmin')
+admin_site.register(MyModel, MyModelAdmin)
+```
+
+### Permissions and Security
+
+```python
+class MyModelAdmin(admin.ModelAdmin):
+    def has_add_permission(self, request):
+        return request.user.is_superuser
+    
+    def has_change_permission(self, request, obj=None):
+        if obj and obj.owner == request.user:
+            return True
+        return request.user.is_staff
+    
+    def has_delete_permission(self, request, obj=None):
+        return request.user.is_superuser
+    
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        if request.user.is_superuser:
+            return qs
+        return qs.filter(owner=request.user)
+```
+
 ---
 
 **Need more details?** See the full documentation in the README.md and example files!
